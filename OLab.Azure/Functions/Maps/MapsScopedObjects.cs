@@ -64,6 +64,7 @@ public partial class MapsFunction : OLabFunction
       var dto = await _playerEndpoint.GetScopedObjectsAsync( id,
         auth,
         request.Headers.ToDictionary( h => h.Key, h => h.Value ) );
+
       return request
         .CreateResponse( OLabObjectResult<ScopedObjectsDto>.Result( dto ) );
 
