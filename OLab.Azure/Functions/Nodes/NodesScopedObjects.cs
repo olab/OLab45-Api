@@ -23,8 +23,9 @@ public partial class NodesFunction : OLabFunction
   /// <returns></returns>
   [Function( "MapNodeScopedObjectsRawGet" )]
   public async Task<HttpResponseData> MapNodeScopedObjectsRawGetAsync(
-    [HttpTrigger( AuthorizationLevel.Anonymous, "get", Route = "nodes/{nodeId}/scopedobjects/raw" )] HttpRequestData request,
+    [HttpTrigger( AuthorizationLevel.Anonymous, "get", Route = "maps/{mapId}/nodes/{nodeId}/scopedobjects/raw" )] HttpRequestData request,
     FunctionContext hostContext, CancellationToken cancellationToken,
+    uint mapId,
     uint nodeId)
   {
     try
@@ -37,6 +38,7 @@ public partial class NodesFunction : OLabFunction
       var auth = GetAuthorization( hostContext );
 
       var dto = await _endpoint.GetScopedObjectsAsync(
+        mapId,
         nodeId,
         auth,
         request.Headers.ToDictionary( h => h.Key, h => h.Value ),
@@ -59,8 +61,9 @@ public partial class NodesFunction : OLabFunction
   /// <returns></returns>
   [Function( "MapNodeScopedObjectsGet" )]
   public async Task<HttpResponseData> MapNodeScopedObjectsGetAsync(
-    [HttpTrigger( AuthorizationLevel.Anonymous, "get", Route = "nodes/{nodeId}/scopedobjects" )] HttpRequestData request,
+    [HttpTrigger( AuthorizationLevel.Anonymous, "get", Route = "maps/{mapId}/nodes/{nodeId}/scopedobjects" )] HttpRequestData request,
     FunctionContext hostContext, CancellationToken cancellationToken,
+    uint mapId,
     uint nodeId)
   {
     try
@@ -73,6 +76,7 @@ public partial class NodesFunction : OLabFunction
       var auth = GetAuthorization( hostContext );
 
       var dto = await _endpoint.GetScopedObjectsAsync(
+        mapId,
         nodeId,
         auth,
         request.Headers.ToDictionary( h => h.Key, h => h.Value ),

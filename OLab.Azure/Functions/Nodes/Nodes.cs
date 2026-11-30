@@ -110,8 +110,9 @@ public partial class NodesFunction : OLabFunction
   /// <returns></returns>
   [Function( "NodeLinksPost" )]
   public async Task<HttpResponseData> NodeLinksPostAsync(
-    [HttpTrigger( AuthorizationLevel.Anonymous, "post", Route = "nodes/{nodeId}/links" )] HttpRequestData request,
+    [HttpTrigger( AuthorizationLevel.Anonymous, "post", Route = "maps/{mapId}/nodes/{nodeId}/links" )] HttpRequestData request,
     FunctionContext hostContext, CancellationToken cancellationToken,
+    uint mapId,
     uint nodeId
   )
   {
@@ -123,7 +124,7 @@ public partial class NodesFunction : OLabFunction
       var auth = GetAuthorization( hostContext );
       var body = await request.ParseBodyFromRequestAsync<MapNodeLinksPostDataDto>( GetLogger() );
 
-      var dto = await _endpoint.PostLinkAsync( auth, nodeId, body );
+      var dto = await _endpoint.PostLinkAsync( auth, mapId,nodeId, body );
       return request
         .CreateResponse( OLabObjectResult<MapNodeLinksPostResponseDto>.Result( dto ) );
     }

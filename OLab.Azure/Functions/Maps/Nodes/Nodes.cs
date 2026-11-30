@@ -96,7 +96,7 @@ public partial class MapNodesFunction : OLabFunction
   /// <returns>IActionResult</returns>
   [Function( "MapNodePlay" )]
   public async Task<HttpResponseData> MapNodePostAsync(
-    [HttpTrigger( AuthorizationLevel.Anonymous, "post", Route = "maps/{mapId}/node/{nodeId}" )] HttpRequestData request,
+    [HttpTrigger( AuthorizationLevel.Anonymous, "post", Route = "maps/{mapId}/nodes/{nodeId}" )] HttpRequestData request,
     FunctionContext hostContext, CancellationToken cancellationToken,
     uint mapId,
     uint nodeId)
@@ -234,7 +234,7 @@ public partial class MapNodesFunction : OLabFunction
   /// <returns></returns>
   [Function( "MapDesignerNodeGet" )]
   public async Task<HttpResponseData> MapDesignerNodeGetAsync(
-    [HttpTrigger( AuthorizationLevel.Anonymous, "get", Route = "designer/maps/{mapId}/node/{nodeId}" )] HttpRequestData request,
+    [HttpTrigger( AuthorizationLevel.Anonymous, "get", Route = "designer/maps/{mapId}/nodes/{nodeId}" )] HttpRequestData request,
     FunctionContext hostContext, CancellationToken cancellationToken,
     uint mapId,
     uint nodeId)
