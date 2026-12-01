@@ -3,9 +3,10 @@ using FluentValidation;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Azure.Functions.Worker;
 using Microsoft.Azure.Functions.Worker.Http;
-using OLab.Api.Common;
+
 using OLab.Api.Dto;
 using OLab.Azure.Extensions;
+using OLab.Azure.Utils;
 using System;
 using System.Linq;
 using System.Threading;
@@ -21,9 +22,10 @@ public partial class NodesFunction : OLabFunction
   /// <param name="id"></param>
   /// <returns></returns>
   [Function( "MapNodeScopedObjectsRawGet" )]
-  public async Task<IActionResult> MapNodeScopedObjectsRawGetAsync(
-    [HttpTrigger( AuthorizationLevel.Anonymous, "get", Route = "nodes/{nodeId}/scopedobjects/raw" )] HttpRequestData request,
+  public async Task<HttpResponseData> MapNodeScopedObjectsRawGetAsync(
+    [HttpTrigger( AuthorizationLevel.Anonymous, "get", Route = "maps/{mapId}/nodes/{nodeId}/scopedobjects/raw" )] HttpRequestData request,
     FunctionContext hostContext, CancellationToken cancellationToken,
+    uint mapId,
     uint nodeId)
   {
     try
@@ -36,6 +38,7 @@ public partial class NodesFunction : OLabFunction
       var auth = GetAuthorization( hostContext );
 
       var dto = await _endpoint.GetScopedObjectsAsync(
+        mapId,
         nodeId,
         auth,
         request.Headers.ToDictionary( h => h.Key, h => h.Value ),
@@ -57,9 +60,10 @@ public partial class NodesFunction : OLabFunction
   /// <param name="id"></param>
   /// <returns></returns>
   [Function( "MapNodeScopedObjectsGet" )]
-  public async Task<IActionResult> MapNodeScopedObjectsGetAsync(
-    [HttpTrigger( AuthorizationLevel.Anonymous, "get", Route = "nodes/{nodeId}/scopedobjects" )] HttpRequestData request,
+  public async Task<HttpResponseData> MapNodeScopedObjectsGetAsync(
+    [HttpTrigger( AuthorizationLevel.Anonymous, "get", Route = "maps/{mapId}/nodes/{nodeId}/scopedobjects" )] HttpRequestData request,
     FunctionContext hostContext, CancellationToken cancellationToken,
+    uint mapId,
     uint nodeId)
   {
     try
@@ -72,6 +76,7 @@ public partial class NodesFunction : OLabFunction
       var auth = GetAuthorization( hostContext );
 
       var dto = await _endpoint.GetScopedObjectsAsync(
+        mapId,
         nodeId,
         auth,
         request.Headers.ToDictionary( h => h.Key, h => h.Value ),
